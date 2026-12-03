@@ -233,7 +233,7 @@ footer{font-size:14px;color:var(--mute);margin-top:28px}
       <div class="row">
         <div>
           <label for="per">Cards per page</label>
-          <select id="per"><option value="1">1 (large)</option><option value="2">2</option><option value="4">4</option></select>
+          <select id="per"><option value="1">1 (large)</option><option value="2">2</option><option value="4">4</option><option value="6">6</option></select>
         </div>
         <div>
           <label for="paper">Paper</label>
@@ -524,7 +524,7 @@ $("dl").addEventListener("click",async()=>{
   try{await Promise.all([document.fonts.load(`${fw(S.hf)} 40px '${S.hf}'`),document.fonts.load(`${fw(S.bf)} 40px '${S.bf}'`)])}catch(e){}
   await Promise.all(Object.values(PICS).map(im=>im.decode?im.decode().catch(()=>{}):0));
   const doc=new window.jspdf.jsPDF({unit:"mm",format:S.paper}),W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),per=+S.per;
-  const cols=per===4?2:1,rows=per===1?1:2,m=10,gap=6,sw=(W-2*m-(cols-1)*gap)/cols,sh=(H-2*m-(rows-1)*gap)/rows,rt=ratio(),cw=Math.min(sw,sh/rt),ch=cw*rt,px=per===1?2000:1500;
+  const cols=per>=4?2:1,rows=per===1?1:per===6?3:2,m=per===6?8:10,gap=per===6?5:6,sw=(W-2*m-(cols-1)*gap)/cols,sh=(H-2*m-(rows-1)*gap)/rows,rt=ratio(),cw=Math.min(sw,sh/rt),ch=cw*rt,px=per===1?2000:per===6?1300:1500;
   for(let i=0;i<S.cards.length;i++){
     if(i&&i%per===0)doc.addPage();const k=i%per,cx=k%cols,cy=Math.floor(k/cols);
     const x=m+cx*(sw+gap)+(sw-cw)/2,y=m+cy*(sh+gap)+(sh-ch)/2;
