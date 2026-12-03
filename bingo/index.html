@@ -58,11 +58,27 @@ textarea{min-height:190px;resize:vertical;line-height:1.4}
 .stagebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;width:min(100%,620px);font-weight:700}
 .stagebar .btn{min-height:40px;padding:0 14px;font-size:14px}
 .card{--c:#e23b2e;background:var(--paper);color:#1b1612;border-radius:14px;padding:3.2%;box-shadow:0 2px 0 rgba(0,0,0,.25),0 14px 30px -18px rgba(0,0,0,.5);container-type:inline-size}
-.ct{background:var(--c);color:#fff;border-radius:8px 8px 0 0;text-align:center;font:400 7cqw/1.15 "Lilita One",sans-serif;padding:2.4cqw 2cqw;overflow-wrap:anywhere}
-.lt{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));background:var(--c);color:#fff;font:400 calc(60cqw/var(--n))/1 "Lilita One",sans-serif;text-align:center;padding-bottom:1.4cqw}
-.gr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));border:max(2px,.6cqw) solid var(--c);border-top-width:0;border-radius:0 0 8px 8px;overflow:hidden;container-type:inline-size}
-.ce{position:relative;aspect-ratio:1;display:grid;place-items:center;text-align:center;padding:6%;border-right:1px solid color-mix(in srgb,var(--c) 45%,#fff);border-bottom:1px solid color-mix(in srgb,var(--c) 45%,#fff);font-weight:800;line-height:1.1;font-size:calc(100cqw/var(--n)*var(--f));overflow:hidden;overflow-wrap:anywhere;hyphens:auto;cursor:pointer;user-select:none}
-.ce.fr{background:color-mix(in srgb,var(--c) 16%,#fff);color:var(--c);font-family:"Lilita One",sans-serif;font-weight:400}
+.ct{background:var(--c);color:#fff;border-radius:8px 8px 0 0;text-align:center;font:400 7cqw/1.15 var(--hf),sans-serif;padding:2.4cqw 2cqw;overflow-wrap:anywhere}
+.ct img{display:block;margin:0 auto 1.4cqw;max-height:15cqw;max-width:80%;object-fit:contain}
+.lt{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));background:var(--c);color:#fff;font:400 calc(60cqw/var(--n))/1 var(--hf),sans-serif;text-align:center;padding-bottom:1.4cqw}
+.gr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));border:max(2px,.6cqw) solid var(--c);border-top-width:0;border-radius:0 0 8px 8px;overflow:hidden;container-type:inline-size;position:relative}
+.gr>.bgi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ce{position:relative;aspect-ratio:1;display:grid;place-items:center;text-align:center;padding:6%;border-right:1px solid color-mix(in srgb,var(--c) 45%,#fff);border-bottom:1px solid color-mix(in srgb,var(--c) 45%,#fff);font-family:var(--bf),sans-serif;font-weight:var(--bw);line-height:1.1;font-size:calc(100cqw/var(--n)*var(--f));overflow:hidden;overflow-wrap:anywhere;hyphens:auto;cursor:pointer;user-select:none}
+.ce.fr{background:color-mix(in srgb,var(--c) 16%,#fff);color:var(--c);font-family:var(--hf),sans-serif;font-weight:400}
+.ct,.lt{font-weight:var(--hw)}
+.ce.fr{font-weight:var(--hw)}
+.ce.fr.im{padding:0;background:#fff}
+.ce.fr img{width:100%;height:100%;object-fit:cover;display:block}
+.imgs{display:grid;gap:10px}
+.imr{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center}
+.th{width:52px;height:52px;border-radius:8px;border:2px dashed var(--line);background:#fff center/contain no-repeat}
+.imr .lab{margin:0}
+.imr small{display:block;color:var(--mute);font-size:13px}
+.imb{display:flex;gap:6px}
+.imb label,.imb button{display:inline-grid;place-items:center;min-height:40px;padding:0 12px;margin:0;border-radius:999px;border:2px solid var(--ink);background:transparent;font-weight:800;font-size:14px;cursor:pointer}
+.imb input{position:absolute;width:1px;height:1px;opacity:0}
+.imb label:focus-within{outline:3px solid #2443d6;outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--ink);min-height:32px}
 .ce.d::after{content:"";position:absolute;left:10%;top:10%;width:80%;height:80%;justify-self:stretch;align-self:stretch;border-radius:50%;background:color-mix(in srgb,var(--c) 45%,transparent);animation:pop .18s ease-out}
 @keyframes pop{from{transform:scale(.4)}to{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.ce.d::after{animation:none}.btn:hover{transform:none}}
@@ -138,6 +154,25 @@ footer{font-size:14px;color:var(--mute);margin-top:28px}
       <span class="lab">Card colour</span>
       <div class="sw" id="sw" role="group" aria-label="Card colour"></div>
     </div>
+    <div class="row">
+      <div>
+        <label for="hf">Title font</label>
+        <select id="hf"></select>
+      </div>
+      <div>
+        <label for="bf">Square font</label>
+        <select id="bf"></select>
+      </div>
+    </div>
+    <div>
+      <h2>Images</h2>
+      <p class="note" style="margin:0 0 10px">From Canva: Share, Download, PNG (transparent background works best), then upload here.</p>
+      <div class="imgs" id="imgs"></div>
+      <div id="opBox" hidden style="margin-top:10px">
+        <label for="op">Background strength</label>
+        <input type="range" id="op" min="5" max="100" step="5">
+      </div>
+    </div>
     <div class="pdf">
       <h2>Printing</h2>
       <div class="row">
@@ -173,7 +208,7 @@ footer{font-size:14px;color:var(--mute);margin-top:28px}
   <div class="deckhd"><h2>Your deck</h2><span class="note" id="deckNote"></span></div>
   <div class="thumbs" id="thumbs"></div>
 </section>
-<footer class="wrap">Every card in a deck is a different layout. Settings stay in this browser. Starter lists are examples to edit.</footer>
+<footer class="wrap">Every card in a deck is a different layout. Settings, fonts and uploaded images stay in this browser. Starter lists are examples to edit.</footer>
 </div>
 
 <script>
@@ -186,10 +221,18 @@ const PRESETS={
  "Wedding":"Bride cries\nFather-daughter dance\nBouquet toss\nSomeone sings along\nCake cutting\nOpen bar line\nFlower girl\nRing bearer\nToast mentions college\nSlow dance\nConga line\nPhoto booth props\nSparkler exit\nShoes off on dance floor\nSomeone trips\nKids dancing\n'Shout' plays\nGarter toss\nFirst kiss\nGroom tears up\nVows mention dog\nPhotographer on a chair\nSomeone's on a phone\nMatching bridesmaids\nUncle dance moves\nThank-you speech\nLate guest\nSecond dessert\nLove story slideshow\nTable centerpiece taken home"
 };
 const COLORS=[["Cherry","#e23b2e"],["Cobalt","#2443d6"],["Tangerine","#e9701b"],["Berry","#c2185b"],["Teal","#0f8b8d"],["Ink","#1d1d1f"]];
-const DEF={title:"Holiday Party Bingo",mode:"words",words:PRESETS["Holiday party"],size:5,count:12,letters:"BINGO",free:true,freeText:"FREE",color:"#e23b2e",per:"2",paper:"letter",caller:true,cards:[],cur:0};
+const FONTS=[["Lilita One","Lilita+One",400],["Nunito","Nunito:wght@800",800],["Fredoka","Fredoka:wght@600",600],["Baloo 2","Baloo+2:wght@700",700],["Bungee","Bungee",400],["Poppins","Poppins:wght@700",700],["Oswald","Oswald:wght@600",600],["Roboto Slab","Roboto+Slab:wght@700",700],["Playfair Display","Playfair+Display:wght@700",700],["Cinzel","Cinzel:wght@700",700],["Pacifico","Pacifico",400],["Caveat","Caveat:wght@700",700],["Permanent Marker","Permanent+Marker",400],["Mountains of Christmas","Mountains+of+Christmas:wght@700",700],["Creepster","Creepster",400],["Comic Neue","Comic+Neue:wght@700",700],["Special Elite","Special+Elite",400]];
+const fw=n=>(FONTS.find(f=>f[0]===n)||FONTS[0])[2];
+const SLOTS=[["logo","Logo or banner","Shown above the title"],["free","Free space picture","Fills the centre square"],["bg","Background design","Sits behind the squares"]];
+const DEF={title:"Holiday Party Bingo",mode:"words",words:PRESETS["Holiday party"],size:5,count:12,letters:"BINGO",free:true,freeText:"FREE",color:"#e23b2e",hf:"Lilita One",bf:"Nunito",op:25,per:"2",paper:"letter",caller:true,cards:[],cur:0};
 let S=Object.assign({},DEF);
 try{const v=JSON.parse(localStorage.getItem("bingo-maker")||"null");if(v)S=Object.assign(S,v)}catch(e){}
 const dabs={};
+let IM={};try{IM=JSON.parse(localStorage.getItem("bingo-maker-img")||"{}")||{}}catch(e){}
+const URLS={},PICS={};
+function toBlobURL(d){const [h,b]=d.split(",");const bin=atob(b),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([a],{type:h.slice(5).split(";")[0]}))}
+function prep(k){if(URLS[k])URL.revokeObjectURL(URLS[k]);delete URLS[k];delete PICS[k];if(!IM[k])return;URLS[k]=toBlobURL(IM[k]);const im=new Image();im.src=URLS[k];PICS[k]=im}
+SLOTS.forEach(([k])=>prep(k));
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const save=()=>{try{localStorage.setItem("bingo-maker",JSON.stringify(S))}catch(e){}};
@@ -222,11 +265,12 @@ function cardHTML(card,i,mini){
   const n=S.size,L=letters(),d=dabs[i]||new Set();
   const cells=card.map((t,j)=>{
     const fr=t==="\u0000FREE",txt=fr?(S.freeText||"FREE"):t;
+    if(fr&&URLS.free)return `<div class="ce fr im${d.has(j)?" d":""}" data-j="${j}"><img src="${URLS.free}" alt="${esc(txt)}"></div>`;
     return `<div class="ce${fr?" fr":""}${d.has(j)?" d":""}" data-j="${j}" style="--f:${fit(txt)}">${esc(txt)}</div>`}).join("");
-  return `<div class="card" data-i="${i}" style="--c:${S.color};--n:${n}"${mini?` role="button" tabindex="0" aria-label="Show card ${i+1}"${i===S.cur?' aria-current="true"':""}`:""}>
-    <div class="ct">${esc(S.title||"Bingo")}</div>
+  return `<div class="card" data-i="${i}" style="--c:${S.color};--n:${n};--hf:'${S.hf}';--bf:'${S.bf}';--hw:${fw(S.hf)};--bw:${fw(S.bf)}"${mini?` role="button" tabindex="0" aria-label="Show card ${i+1}"${i===S.cur?' aria-current="true"':""}`:""}>
+    <div class="ct">${URLS.logo?`<img src="${URLS.logo}" alt="">`:""}${esc(S.title||"Bingo")}</div>
     ${L?`<div class="lt">${L.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}
-    <div class="gr"${L?"":' style="border-top-width:max(2px,.6cqw)"'}>${cells}</div>
+    <div class="gr"${L?"":' style="border-top-width:max(2px,.6cqw)"'}>${URLS.bg?`<img class="bgi" src="${URLS.bg}" alt="" style="opacity:${S.op/100}">`:""}${cells}</div>
     <div class="cf"><span>Card ${String(i+1).padStart(3,"0")}</span><span>${n} × ${n}</span></div></div>`;
 }
 function renderBig(){
@@ -253,6 +297,8 @@ function syncForm(){
   $("mWords").setAttribute("aria-pressed",S.mode==="words");$("mNums").setAttribute("aria-pressed",S.mode==="numbers");
   $("wordsBox").hidden=S.mode==="numbers";$("free").disabled=S.size%2===0;
   $("size").querySelectorAll("option").forEach(o=>o.disabled=S.mode==="numbers"&&o.value!=="5");
+  $("hf").value=S.hf;$("bf").value=S.bf;$("op").value=S.op;$("opBox").hidden=!IM.bg;
+  SLOTS.forEach(([k])=>{$("th-"+k).style.backgroundImage=URLS[k]?`url("${URLS[k]}")`:"none";$("rm-"+k).hidden=!IM[k]});
   $("sw").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===S.color));
 }
 function all(regen){if(regen)generate();status();syncForm();renderBig();renderThumbs();save()}
@@ -260,6 +306,27 @@ function all(regen){if(regen)generate();status();syncForm();renderBig();renderTh
 $("presets").innerHTML=Object.keys(PRESETS).map(k=>`<button type="button" data-p="${esc(k)}">${esc(k)}</button>`).join("")+`<button type="button" data-p="">Clear</button>`;
 $("sw").innerHTML=COLORS.map(([n,c])=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="${n}" title="${n}"></button>`).join("");
 
+const opts=FONTS.map(([n])=>`<option value="${esc(n)}" style="font-family:'${n}'">${esc(n)}</option>`).join("");
+$("hf").innerHTML=opts;$("bf").innerHTML=opts;
+function loadFonts(){let l=$("gf");if(!l){l=document.createElement("link");l.id="gf";l.rel="stylesheet";document.head.appendChild(l)}
+  const sp=[...new Set([S.hf,S.bf])].map(n=>"family="+(FONTS.find(f=>f[0]===n)||FONTS[0])[1]).join("&");l.href="https://fonts.googleapis.com/css2?"+sp+"&display=swap"}
+let allLoaded=false;
+$("hf").addEventListener("focus",()=>{if(allLoaded)return;allLoaded=true;const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?"+FONTS.map(f=>"family="+f[1]).join("&")+"&display=swap";document.head.appendChild(l)});
+$("bf").addEventListener("focus",()=>$("hf").dispatchEvent(new Event("focus")));
+$("hf").addEventListener("change",e=>{S.hf=e.target.value;loadFonts();all(false)});
+$("bf").addEventListener("change",e=>{S.bf=e.target.value;loadFonts();all(false)});
+$("op").addEventListener("input",e=>{S.op=+e.target.value;document.querySelectorAll(".bgi").forEach(i=>i.style.opacity=S.op/100);save()});
+$("imgs").innerHTML=SLOTS.map(([k,t,h])=>`<div class="imr"><div class="th" id="th-${k}"></div><div><span class="lab">${t}</span><small>${h}</small></div>
+  <div class="imb"><label>Upload<input type="file" id="f-${k}" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml"></label><button type="button" id="rm-${k}" aria-label="Remove ${t}">Remove</button></div></div>`).join("");
+const saveImgs=()=>{try{localStorage.setItem("bingo-maker-img",JSON.stringify(IM));return true}catch(e){return false}};
+function shrink(file,max){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const r=Math.min(1,max/Math.max(im.naturalWidth||max,im.naturalHeight||max)),c=document.createElement("canvas");c.width=Math.round((im.naturalWidth||max)*r);c.height=Math.round((im.naturalHeight||max)*r);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/png"))};im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
+SLOTS.forEach(([k,t])=>{
+  $("f-"+k).addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+    try{IM[k]=await shrink(f,k==="bg"?1800:1200)}catch(x){return msg("That file couldn't be read as an image. Try a PNG or JPG.")}
+    prep(k);msg(saveImgs()?`${t} added.`:`${t} added. It's too big to remember next visit, so re-upload it if you come back.`);all(false)});
+  $("rm-"+k).addEventListener("click",()=>{delete IM[k];prep(k);saveImgs();all(false)});
+});
+loadFonts();
 $("presets").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const p=b.dataset.p;S.words=p?PRESETS[p]:"";if(p)S.title=p+" Bingo";all(true)});
 $("sw").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.color=b.dataset.c;all(false)});
 let tw;
@@ -287,31 +354,39 @@ document.addEventListener("keydown",e=>{if(e.target.matches("input,textarea,sele
 
 const msg=t=>{$("msg").textContent=t};
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-
-function drawCard(doc,card,idx,x,y,w){
-  const n=S.size,L=letters(),col=rgb(S.color),tH=w*.12,lH=L?w*.11:0,cs=w/n;
-  doc.setFillColor(...col);doc.roundedRect(x,y,w,tH+lH+4,3,3,"F");
-  doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");
-  let fs=w*.075*2.83;doc.setFontSize(fs);while(doc.getTextWidth(S.title||"Bingo")>w-8&&fs>8){fs-=1;doc.setFontSize(fs)}
-  doc.text(S.title||"Bingo",x+w/2,y+tH*.62,{align:"center",baseline:"middle"});
-  if(L){doc.setFontSize(Math.min(lH*2.4,cs*1.6));L.forEach((ch,c)=>doc.text(ch,x+cs*c+cs/2,y+tH+lH*.55,{align:"center",baseline:"middle"}))}
-  const gy=y+tH+lH;
-  doc.setFillColor(255,255,255);doc.rect(x,gy,w,w,"F");
+const hasLogo=()=>!!(PICS.logo&&PICS.logo.naturalWidth);
+const ratio=()=>{const p=.032,iw=1-2*p,L=letters();return 2*p+iw*((hasLogo()?.24:.12)+(L?.11:0)+1+.05)};
+function wrap(g,t,maxW){const out=[];let line="";for(const w of t.split(/\s+/)){const tt=line?line+" "+w:w;if(g.measureText(tt).width<=maxW)line=tt;else{if(line)out.push(line);line=w}}if(line)out.push(line);return out}
+function cardCanvas(card,idx,W){
+  const n=S.size,L=letters(),p=W*.032,iw=W-2*p,H=Math.round(W*ratio()),c=document.createElement("canvas");c.width=W;c.height=H;
+  const g=c.getContext("2d"),col=S.color,hf=`'${S.hf}',sans-serif`,bf=`'${S.bf}',sans-serif`,hw=fw(S.hf),bw=fw(S.bf);
+  g.fillStyle="#fffdf8";g.fillRect(0,0,W,H);
+  const lgH=hasLogo()?iw*.12:0,tH=iw*.12+lgH,lH=L?iw*.11:0,cs=iw/n,gy=p+tH+lH;
+  g.fillStyle=col;g.beginPath();g.roundRect(p,p,iw,tH+lH+2,[iw*.015,iw*.015,0,0]);g.fill();
+  if(lgH){const im=PICS.logo,s=Math.min(iw*.8/im.naturalWidth,lgH*.92/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;g.drawImage(im,p+(iw-w)/2,p+iw*.02+(lgH-h)/2,w,h)}
+  g.fillStyle="#fff";g.textAlign="center";g.textBaseline="middle";
+  let fs=iw*.07;g.font=`${hw} ${fs}px ${hf}`;while(g.measureText(S.title||"Bingo").width>iw*.94&&fs>8){fs-=1;g.font=`${hw} ${fs}px ${hf}`}
+  g.fillText(S.title||"Bingo",p+iw/2,p+lgH+iw*.065);
+  if(L){g.font=`${hw} ${Math.min(lH*.85,cs*.6)}px ${hf}`;L.forEach((ch,k)=>g.fillText(ch,p+cs*k+cs/2,p+tH+lH*.5))}
+  if(PICS.bg&&PICS.bg.naturalWidth){const im=PICS.bg,s=Math.max(iw/im.naturalWidth,iw/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;g.save();g.beginPath();g.rect(p,gy,iw,iw);g.clip();g.globalAlpha=S.op/100;g.drawImage(im,p+(iw-w)/2,gy+(iw-h)/2,w,h);g.restore()}
+  const [r0,g0,b0]=rgb(col),tint=`rgb(${Math.round(r0*.16+214)},${Math.round(g0*.16+214)},${Math.round(b0*.16+214)})`;
   card.forEach((t,j)=>{
-    const r=Math.floor(j/n),c=j%n,cx=x+c*cs,cy=gy+r*cs,fr=t==="\u0000FREE",txt=fr?(S.freeText||"FREE"):t;
-    if(fr){doc.setFillColor(...col.map(v=>Math.round(v*.16+255*.84)));doc.rect(cx,cy,cs,cs,"F");doc.setTextColor(...col)}else doc.setTextColor(27,22,18);
+    const r=Math.floor(j/n),cc=j%n,cx=p+cc*cs,cy=gy+r*cs,fr=t==="\u0000FREE",txt=fr?(S.freeText||"FREE"):t;
+    if(fr&&PICS.free&&PICS.free.naturalWidth){const im=PICS.free,s=Math.max(cs/im.naturalWidth,cs/im.naturalHeight);g.save();g.beginPath();g.rect(cx,cy,cs,cs);g.clip();g.drawImage(im,cx+(cs-im.naturalWidth*s)/2,cy+(cs-im.naturalHeight*s)/2,im.naturalWidth*s,im.naturalHeight*s);g.restore();return}
+    if(fr){g.fillStyle=tint;g.fillRect(cx,cy,cs,cs)}
     if(!txt)return;
-    let f=Math.min(cs*.42*2.83,40),lines;
-    for(;f>5;f-=.5){doc.setFontSize(f);lines=doc.splitTextToSize(txt,cs*.86);const ok=txt.split(/\s+/).every(w=>doc.getTextWidth(w)<=cs*.86);if(ok&&lines.length*f*.3528*1.15<=cs*.86)break}
-    const lh=f*.3528*1.15,top=cy+cs/2-(lines.length-1)*lh/2;
-    lines.forEach((l,k)=>doc.text(l,cx+cs/2,top+k*lh,{align:"center",baseline:"middle"}));
+    const fam=fr?hf:bf,wt=fr?hw:bw;let f=cs*.42,lines;
+    for(;f>6;f-=Math.max(.5,f*.04)){g.font=`${wt} ${f}px ${fam}`;if(txt.split(/\s+/).some(w=>g.measureText(w).width>cs*.86))continue;lines=wrap(g,txt,cs*.86);if(lines.length*f*1.12<=cs*.86)break}
+    if(!lines){g.font=`${wt} ${f}px ${fam}`;lines=wrap(g,txt,cs*.86)}
+    g.fillStyle=fr?col:"#1b1612";const lh=f*1.12,top=cy+cs/2-(lines.length-1)*lh/2;
+    lines.forEach((l,k)=>g.fillText(l,cx+cs/2,top+k*lh,cs*.9));
   });
-  doc.setDrawColor(...col);doc.setLineWidth(.3);
-  for(let k=1;k<n;k++){doc.line(x+k*cs,gy,x+k*cs,gy+w);doc.line(x,gy+k*cs,x+w,gy+k*cs)}
-  doc.setLineWidth(1.2);doc.rect(x,gy,w,w,"S");
-  doc.setTextColor(107,90,62);doc.setFont("helvetica","normal");doc.setFontSize(8);
-  doc.text(`Card ${String(idx+1).padStart(3,"0")}`,x,gy+w+5);
-  return tH+lH+w+7;
+  g.strokeStyle=`rgba(${r0},${g0},${b0},.5)`;g.lineWidth=Math.max(1,W/700);g.beginPath();
+  for(let k=1;k<n;k++){g.moveTo(p+k*cs,gy);g.lineTo(p+k*cs,gy+iw);g.moveTo(p,gy+k*cs);g.lineTo(p+iw,gy+k*cs)}g.stroke();
+  g.strokeStyle=col;g.lineWidth=W/170;g.strokeRect(p,gy,iw,iw);
+  g.fillStyle="#6b5a3e";g.font=`700 ${iw*.028}px Nunito,sans-serif`;g.textAlign="left";g.fillText(`Card ${String(idx+1).padStart(3,"0")}`,p,gy+iw+iw*.03);
+  g.textAlign="right";g.fillText(`${n} × ${n}`,p+iw,gy+iw+iw*.03);
+  return c;
 }
 function callerPage(doc,W,H){
   doc.addPage();doc.setTextColor(27,22,18);doc.setFont("helvetica","bold");doc.setFontSize(20);
@@ -330,10 +405,16 @@ $("dl").addEventListener("click",async()=>{
   if(!downloads)return msg("Downloads aren't available in this view. Open the page on claude.ai to save the PDF.");
   msg("Building PDF…");
   try{await loadPDF()}catch(e){return msg("Couldn't load the PDF tool. Check your connection and try again.")}
+  try{await Promise.all([document.fonts.load(`${fw(S.hf)} 40px '${S.hf}'`),document.fonts.load(`${fw(S.bf)} 40px '${S.bf}'`)])}catch(e){}
+  await Promise.all(Object.values(PICS).map(im=>im.decode?im.decode().catch(()=>{}):0));
   const doc=new window.jspdf.jsPDF({unit:"mm",format:S.paper}),W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),per=+S.per;
-  const cellW=per===1?Math.min(W-40,H-90):per===2?Math.min((H-30)/2-30,W-60):Math.min((W-36)/2,(H-30)/2-28);
-  const slots=per===1?[[W/2,(H-cellW*1.3)/2]]:per===2?[[W/2,12],[W/2,H/2+4]]:[[W/4+2,12],[W*3/4-2,12],[W/4+2,H/2+4],[W*3/4-2,H/2+4]];
-  S.cards.forEach((c,i)=>{if(i&&i%per===0)doc.addPage();const [cx,y]=slots[i%per];drawCard(doc,c,i,cx-cellW/2,y,cellW)});
+  const cols=per===4?2:1,rows=per===1?1:2,m=10,gap=6,sw=(W-2*m-(cols-1)*gap)/cols,sh=(H-2*m-(rows-1)*gap)/rows,rt=ratio(),cw=Math.min(sw,sh/rt),ch=cw*rt,px=per===1?2000:1500;
+  for(let i=0;i<S.cards.length;i++){
+    if(i&&i%per===0)doc.addPage();const k=i%per,cx=k%cols,cy=Math.floor(k/cols);
+    const x=m+cx*(sw+gap)+(sw-cw)/2,y=m+cy*(sh+gap)+(sh-ch)/2;
+    doc.addImage(cardCanvas(S.cards[i],i,px).toDataURL("image/jpeg",.92),"JPEG",x,y,cw,ch,undefined,"FAST");
+    if(i%4===3){msg(`Building PDF… ${i+1} of ${S.cards.length}`);await new Promise(r=>setTimeout(r,0))}
+  }
   if(S.caller)callerPage(doc,W,H);
   const name=(S.title||"bingo").replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-").toLowerCase()||"bingo";
   try{await downloads.save({filename:`${name}-cards.pdf`,data:doc.output("blob")});msg(`Saved ${S.cards.length} cards.`)}
