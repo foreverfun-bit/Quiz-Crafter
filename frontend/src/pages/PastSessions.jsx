@@ -496,6 +496,8 @@ const PastSessions = () => {
       if (sortMode === "created_asc") return aCreated - bCreated;
       if (sortMode === "name_asc") return getSessionTitle(a).localeCompare(getSessionTitle(b));
       if (sortMode === "name_desc") return getSessionTitle(b).localeCompare(getSessionTitle(a));
+      if (sortMode === "venue_asc") return String(a.venue || a.venue_name || "").localeCompare(String(b.venue || b.venue_name || "")) || bHost - aHost;
+      if (sortMode === "venue_desc") return String(b.venue || b.venue_name || "").localeCompare(String(a.venue || a.venue_name || "")) || bHost - aHost;
       return bHost - aHost || bCreated - aCreated;
     });
   }, [allSessions, activeTab, searchQuery, sortMode, dateFilter, importSourceFilter]);
@@ -611,6 +613,8 @@ const PastSessions = () => {
                 <option value="created_asc">Order: Created oldest</option>
                 <option value="name_asc">Order: Name A-Z</option>
                 <option value="name_desc">Order: Name Z-A</option>
+                <option value="venue_asc">Order: Venue A-Z</option>
+                <option value="venue_desc">Order: Venue Z-A</option>
               </select>
             </label>
             <label className="relative">
