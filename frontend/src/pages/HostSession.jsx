@@ -1030,6 +1030,7 @@ const HostSession = ({ sessionIdProp, onEditBuild, initialEventOpen = true } = {
         const state = await loadHostToolsSessionState(id);
         const snapshot = state.results && typeof state.results === "object" ? { ...state, ...state.results } : state;
         if (Array.isArray(snapshot.players)) setPlayers(snapshot.players);
+        if (Array.isArray(snapshot.leaderboard)) setLeaderboard(snapshot.leaderboard);
         if (Array.isArray(snapshot.answers)) setAnswers(snapshot.answers);
         if (Array.isArray(snapshot.activity)) setPlayerActivity(snapshot.activity);
         if (Array.isArray(snapshot.feedback)) setFeedback(snapshot.feedback);
