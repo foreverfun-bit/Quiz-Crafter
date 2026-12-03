@@ -58,12 +58,12 @@ textarea{min-height:190px;resize:vertical;line-height:1.4}
 .stagebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;width:min(100%,620px);font-weight:700}
 .stagebar .btn{min-height:40px;padding:0 14px;font-size:14px}
 .card{--c:#e23b2e;background:var(--paper);color:#1b1612;border-radius:14px;padding:3.2%;box-shadow:0 2px 0 rgba(0,0,0,.25),0 14px 30px -18px rgba(0,0,0,.5);container-type:inline-size}
-.ct{background:var(--c);color:#fff;border-radius:8px 8px 0 0;text-align:center;font:400 7cqw/1.15 var(--hf),sans-serif;padding:2.4cqw 2cqw;overflow-wrap:anywhere}
+.ct{background:var(--c);color:#fff;border-radius:8px 8px 0 0;text-align:center;font:400 calc(7cqw*var(--ts))/1.15 var(--hf),sans-serif;padding:2.4cqw 2cqw;overflow-wrap:anywhere}
 .ct img{display:block;margin:0 auto 1.4cqw;max-height:15cqw;max-width:80%;object-fit:contain}
-.lt{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));background:var(--c);color:#fff;font:400 calc(60cqw/var(--n))/1 var(--hf),sans-serif;text-align:center;padding-bottom:1.4cqw}
+.lt{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));background:var(--c);color:#fff;font:400 calc(60cqw/var(--n)*min(var(--ts),1.15))/1 var(--hf),sans-serif;text-align:center;padding-bottom:1.4cqw}
 .gr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));border:max(2px,.6cqw) solid var(--c);border-top-width:0;border-radius:0 0 8px 8px;overflow:hidden;container-type:inline-size;position:relative}
 .gr>.bgi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.ce{position:relative;aspect-ratio:1;display:grid;place-items:center;text-align:center;padding:6%;border-right:1px solid color-mix(in srgb,var(--c) 45%,#fff);border-bottom:1px solid color-mix(in srgb,var(--c) 45%,#fff);font-family:var(--bf),sans-serif;font-weight:var(--bw);line-height:1.1;font-size:calc(100cqw/var(--n)*var(--f));overflow:hidden;overflow-wrap:anywhere;hyphens:auto;cursor:pointer;user-select:none}
+.ce{position:relative;aspect-ratio:1;display:grid;place-items:center;text-align:center;padding:6%;border-right:1px solid color-mix(in srgb,var(--c) 45%,#fff);border-bottom:1px solid color-mix(in srgb,var(--c) 45%,#fff);font-family:var(--bf),sans-serif;font-weight:var(--bw);line-height:1.1;font-size:calc(100cqw/var(--n)*var(--f)*var(--ws));overflow:hidden;overflow-wrap:anywhere;hyphens:auto;cursor:pointer;user-select:none}
 .ce.fr{background:color-mix(in srgb,var(--c) 16%,#fff);color:var(--c);font-family:var(--hf),sans-serif;font-weight:400}
 .ct,.lt{font-weight:var(--hw)}
 .ce.fr{font-weight:var(--hw)}
@@ -78,6 +78,13 @@ textarea{min-height:190px;resize:vertical;line-height:1.4}
 .imb label,.imb button{display:inline-grid;place-items:center;min-height:40px;padding:0 12px;margin:0;border-radius:999px;border:2px solid var(--ink);background:transparent;font-weight:800;font-size:14px;cursor:pointer}
 .imb input{position:absolute;width:1px;height:1px;opacity:0}
 .imb label:focus-within{outline:3px solid #2443d6;outline-offset:2px}
+.cv{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px;margin-top:8px}
+.cv button{aspect-ratio:1;border-radius:10px;border:2px solid var(--line);background:#fff center/contain no-repeat;cursor:pointer;padding:0}
+.cv button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.cvuse{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.cvuse .btn{min-height:40px;padding:0 12px;font-size:14px}
+.sz{display:grid;grid-template-columns:minmax(0,1fr) 3.5em;gap:8px;align-items:center}
+.sz output{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
 input[type=range]{width:100%;accent-color:var(--ink);min-height:32px}
 .ce.d::after{content:"";position:absolute;left:10%;top:10%;width:80%;height:80%;justify-self:stretch;align-self:stretch;border-radius:50%;background:color-mix(in srgb,var(--c) 45%,transparent);animation:pop .18s ease-out}
 @keyframes pop{from{transform:scale(.4)}to{transform:scale(1)}}
@@ -164,10 +171,26 @@ footer{font-size:14px;color:var(--mute);margin-top:28px}
         <select id="bf"></select>
       </div>
     </div>
+    <div class="row">
+      <div>
+        <label for="ts">Title size</label>
+        <div class="sz"><input type="range" id="ts" min="60" max="150" step="5"><output id="tsv"></output></div>
+      </div>
+      <div>
+        <label for="ws">Square text size</label>
+        <div class="sz"><input type="range" id="ws" min="50" max="140" step="5"><output id="wsv"></output></div>
+      </div>
+    </div>
     <div>
       <h2>Images</h2>
       <p class="note" style="margin:0 0 10px">From Canva: Share, Download, PNG (transparent background works best), then upload here.</p>
       <div class="imgs" id="imgs"></div>
+      <div id="cvBox" hidden style="margin-top:14px">
+        <span class="lab">From your Canva</span>
+        <div class="cv" id="cv" role="group" aria-label="Canva designs"></div>
+        <div class="cvuse" id="cvUse" hidden><span class="note" style="margin:0" id="cvName"></span>
+          <button class="btn" type="button" data-to="logo">Use as logo</button><button class="btn" type="button" data-to="free">Free space</button><button class="btn" type="button" data-to="bg">Background</button></div>
+      </div>
       <div id="opBox" hidden style="margin-top:10px">
         <label for="op">Background strength</label>
         <input type="range" id="op" min="5" max="100" step="5">
@@ -224,7 +247,7 @@ const COLORS=[["Cherry","#e23b2e"],["Cobalt","#2443d6"],["Tangerine","#e9701b"],
 const FONTS=[["Lilita One","Lilita+One",400],["Nunito","Nunito:wght@800",800],["Fredoka","Fredoka:wght@600",600],["Baloo 2","Baloo+2:wght@700",700],["Bungee","Bungee",400],["Poppins","Poppins:wght@700",700],["Oswald","Oswald:wght@600",600],["Roboto Slab","Roboto+Slab:wght@700",700],["Playfair Display","Playfair+Display:wght@700",700],["Cinzel","Cinzel:wght@700",700],["Pacifico","Pacifico",400],["Caveat","Caveat:wght@700",700],["Permanent Marker","Permanent+Marker",400],["Mountains of Christmas","Mountains+of+Christmas:wght@700",700],["Creepster","Creepster",400],["Comic Neue","Comic+Neue:wght@700",700],["Special Elite","Special+Elite",400]];
 const fw=n=>(FONTS.find(f=>f[0]===n)||FONTS[0])[2];
 const SLOTS=[["logo","Logo or banner","Shown above the title"],["free","Free space picture","Fills the centre square"],["bg","Background design","Sits behind the squares"]];
-const DEF={title:"Holiday Party Bingo",mode:"words",words:PRESETS["Holiday party"],size:5,count:12,letters:"BINGO",free:true,freeText:"FREE",color:"#e23b2e",hf:"Lilita One",bf:"Nunito",op:25,per:"2",paper:"letter",caller:true,cards:[],cur:0};
+const DEF={title:"Holiday Party Bingo",mode:"words",words:PRESETS["Holiday party"],size:5,count:12,letters:"BINGO",free:true,freeText:"FREE",color:"#e23b2e",hf:"Lilita One",bf:"Nunito",op:25,ts:100,ws:100,per:"2",paper:"letter",caller:true,cards:[],cur:0};
 let S=Object.assign({},DEF);
 try{const v=JSON.parse(localStorage.getItem("bingo-maker")||"null");if(v)S=Object.assign(S,v)}catch(e){}
 const dabs={};
@@ -267,7 +290,7 @@ function cardHTML(card,i,mini){
     const fr=t==="\u0000FREE",txt=fr?(S.freeText||"FREE"):t;
     if(fr&&URLS.free)return `<div class="ce fr im${d.has(j)?" d":""}" data-j="${j}"><img src="${URLS.free}" alt="${esc(txt)}"></div>`;
     return `<div class="ce${fr?" fr":""}${d.has(j)?" d":""}" data-j="${j}" style="--f:${fit(txt)}">${esc(txt)}</div>`}).join("");
-  return `<div class="card" data-i="${i}" style="--c:${S.color};--n:${n};--hf:'${S.hf}';--bf:'${S.bf}';--hw:${fw(S.hf)};--bw:${fw(S.bf)}"${mini?` role="button" tabindex="0" aria-label="Show card ${i+1}"${i===S.cur?' aria-current="true"':""}`:""}>
+  return `<div class="card" data-i="${i}" style="--c:${S.color};--n:${n};--hf:'${S.hf}';--bf:'${S.bf}';--hw:${fw(S.hf)};--bw:${fw(S.bf)};--ts:${S.ts/100};--ws:${S.ws/100}"${mini?` role="button" tabindex="0" aria-label="Show card ${i+1}"${i===S.cur?' aria-current="true"':""}`:""}>
     <div class="ct">${URLS.logo?`<img src="${URLS.logo}" alt="">`:""}${esc(S.title||"Bingo")}</div>
     ${L?`<div class="lt">${L.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}
     <div class="gr"${L?"":' style="border-top-width:max(2px,.6cqw)"'}>${URLS.bg?`<img class="bgi" src="${URLS.bg}" alt="" style="opacity:${S.op/100}">`:""}${cells}</div>
@@ -297,7 +320,7 @@ function syncForm(){
   $("mWords").setAttribute("aria-pressed",S.mode==="words");$("mNums").setAttribute("aria-pressed",S.mode==="numbers");
   $("wordsBox").hidden=S.mode==="numbers";$("free").disabled=S.size%2===0;
   $("size").querySelectorAll("option").forEach(o=>o.disabled=S.mode==="numbers"&&o.value!=="5");
-  $("hf").value=S.hf;$("bf").value=S.bf;$("op").value=S.op;$("opBox").hidden=!IM.bg;
+  $("ts").value=S.ts;$("ws").value=S.ws;$("tsv").textContent=S.ts+"%";$("wsv").textContent=S.ws+"%";$("hf").value=S.hf;$("bf").value=S.bf;$("op").value=S.op;$("opBox").hidden=!IM.bg;
   SLOTS.forEach(([k])=>{$("th-"+k).style.backgroundImage=URLS[k]?`url("${URLS[k]}")`:"none";$("rm-"+k).hidden=!IM[k]});
   $("sw").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===S.color));
 }
@@ -326,6 +349,15 @@ SLOTS.forEach(([k,t])=>{
     prep(k);msg(saveImgs()?`${t} added.`:`${t} added. It's too big to remember next visit, so re-upload it if you come back.`);all(false)});
   $("rm-"+k).addEventListener("click",()=>{delete IM[k];prep(k);saveImgs();all(false)});
 });
+const sz=(k,o)=>$(k).addEventListener("input",e=>{S[k]=+e.target.value;$(o).textContent=S[k]+"%";document.querySelectorAll(".card").forEach(c=>c.style.setProperty("--"+k,S[k]/100));save()});
+sz("ts","tsv");sz("ws","wsv");
+const CANVA=[{title:"Pumkin (fall bingo)",url:"/_blob/24bfd223b28468e9a9128dc2be3a5b53"},{title:"Cozy Autumn Bingo",url:"/_blob/314228f9d4979b60fcd594c5b988574d"}];
+let cvPick=null;
+if(CANVA.length){$("cvBox").hidden=false;$("cv").innerHTML=CANVA.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="false" aria-label="${esc(c.title)}" title="${esc(c.title)}" style="background-image:url('${c.url}')"></button>`).join("")}
+$("cv").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cvPick=CANVA[+b.dataset.i];$("cv").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("cvUse").hidden=false;$("cvName").textContent=cvPick.title+":"});
+$("cvUse").addEventListener("click",async e=>{const b=e.target.closest("button[data-to]");if(!b||!cvPick)return;const k=b.dataset.to;
+  try{const r=await fetch(cvPick.url);if(!r.ok)throw 0;IM[k]=await shrink(await r.blob(),k==="bg"?1800:1200)}catch(x){return msg("Couldn't load that design. Try again.")}
+  prep(k);msg(saveImgs()?`${cvPick.title} added.`:`${cvPick.title} added for this visit.`);all(false)});
 loadFonts();
 $("presets").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const p=b.dataset.p;S.words=p?PRESETS[p]:"";if(p)S.title=p+" Bingo";all(true)});
 $("sw").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.color=b.dataset.c;all(false)});
@@ -365,9 +397,9 @@ function cardCanvas(card,idx,W){
   g.fillStyle=col;g.beginPath();g.roundRect(p,p,iw,tH+lH+2,[iw*.015,iw*.015,0,0]);g.fill();
   if(lgH){const im=PICS.logo,s=Math.min(iw*.8/im.naturalWidth,lgH*.92/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;g.drawImage(im,p+(iw-w)/2,p+iw*.02+(lgH-h)/2,w,h)}
   g.fillStyle="#fff";g.textAlign="center";g.textBaseline="middle";
-  let fs=iw*.07;g.font=`${hw} ${fs}px ${hf}`;while(g.measureText(S.title||"Bingo").width>iw*.94&&fs>8){fs-=1;g.font=`${hw} ${fs}px ${hf}`}
+  let fs=iw*.07*S.ts/100;g.font=`${hw} ${fs}px ${hf}`;while(g.measureText(S.title||"Bingo").width>iw*.94&&fs>8){fs-=1;g.font=`${hw} ${fs}px ${hf}`}
   g.fillText(S.title||"Bingo",p+iw/2,p+lgH+iw*.065);
-  if(L){g.font=`${hw} ${Math.min(lH*.85,cs*.6)}px ${hf}`;L.forEach((ch,k)=>g.fillText(ch,p+cs*k+cs/2,p+tH+lH*.5))}
+  if(L){g.font=`${hw} ${Math.min(lH*.95,Math.min(lH*.85,cs*.6)*Math.min(S.ts/100,1.15))}px ${hf}`;L.forEach((ch,k)=>g.fillText(ch,p+cs*k+cs/2,p+tH+lH*.5))}
   if(PICS.bg&&PICS.bg.naturalWidth){const im=PICS.bg,s=Math.max(iw/im.naturalWidth,iw/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;g.save();g.beginPath();g.rect(p,gy,iw,iw);g.clip();g.globalAlpha=S.op/100;g.drawImage(im,p+(iw-w)/2,gy+(iw-h)/2,w,h);g.restore()}
   const [r0,g0,b0]=rgb(col),tint=`rgb(${Math.round(r0*.16+214)},${Math.round(g0*.16+214)},${Math.round(b0*.16+214)})`;
   card.forEach((t,j)=>{
@@ -375,9 +407,10 @@ function cardCanvas(card,idx,W){
     if(fr&&PICS.free&&PICS.free.naturalWidth){const im=PICS.free,s=Math.max(cs/im.naturalWidth,cs/im.naturalHeight);g.save();g.beginPath();g.rect(cx,cy,cs,cs);g.clip();g.drawImage(im,cx+(cs-im.naturalWidth*s)/2,cy+(cs-im.naturalHeight*s)/2,im.naturalWidth*s,im.naturalHeight*s);g.restore();return}
     if(fr){g.fillStyle=tint;g.fillRect(cx,cy,cs,cs)}
     if(!txt)return;
-    const fam=fr?hf:bf,wt=fr?hw:bw;let f=cs*.42,lines;
-    for(;f>6;f-=Math.max(.5,f*.04)){g.font=`${wt} ${f}px ${fam}`;if(txt.split(/\s+/).some(w=>g.measureText(w).width>cs*.86))continue;lines=wrap(g,txt,cs*.86);if(lines.length*f*1.12<=cs*.86)break}
-    if(!lines){g.font=`${wt} ${f}px ${fam}`;lines=wrap(g,txt,cs*.86)}
+    const fam=fr?hf:bf,wt=fr?hw:bw,ws=S.ws/100,bx=cs*Math.min(.95,.86*Math.max(1,ws));let f=cs*.42*Math.max(1,ws),lines;
+    for(;f>6;f-=Math.max(.5,f*.04)){g.font=`${wt} ${f}px ${fam}`;if(txt.split(/\s+/).some(w=>g.measureText(w).width>bx))continue;lines=wrap(g,txt,bx);if(lines.length*f*1.12<=bx)break}
+    if(ws<1)f*=ws;
+    g.font=`${wt} ${f}px ${fam}`;lines=wrap(g,txt,bx);
     g.fillStyle=fr?col:"#1b1612";const lh=f*1.12,top=cy+cs/2-(lines.length-1)*lh/2;
     lines.forEach((l,k)=>g.fillText(l,cx+cs/2,top+k*lh,cs*.9));
   });
