@@ -55,6 +55,13 @@ const getSessionTitle = (session) => session.name || session.session_name || "Un
 // and is the actual origin.
 const isImportedSession = (session) => session?.source_type === "imported";
 
+// A finer-grained provenance tag on top of source_type -- both a TrivNow
+// backfill and a manually-pasted-in session are still "built" (real
+// question content, not a CSV import), so this distinguishes how that
+// content actually got here instead of overloading source_type itself.
+const IMPORT_SOURCE_LABELS = { trivnow: "TrivNow Import", manual: "Manual Import" };
+const getImportSourceLabel = (session) => IMPORT_SOURCE_LABELS[session?.import_source] || null;
+
 const getHostDate = (session) => {
   const explicitDate = session.hosted_at || session.session_date || session.event_date || session.host_date || session.date;
   if (explicitDate) {
@@ -714,6 +721,8 @@ const PastSessions = () => {
                           {isImportedSession(session) ? "Imported" : "Built"}
                         </Badge>
                       </button>
+
+                      {getImportSourceLabel(session) && <Badge className="bg-amber-400/15 text-amber-300 border-amber-400/30">{getImportSourceLabel(session)}</Badge>}
 
                       <Badge className="bg-zinc-800 text-zinc-300">
                         <FileText size={12} className="mr-1" />
