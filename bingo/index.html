@@ -399,7 +399,7 @@ SLOTS.forEach(([k,t])=>{
 });
 const sz=(k,o)=>$(k).addEventListener("input",e=>{S[k]=+e.target.value;$(o).textContent=S[k]+"%";document.querySelectorAll(".card").forEach(c=>c.style.setProperty("--"+k,S[k]/100));save()});
 sz("ts","tsv");sz("ws","wsv");
-const CANVA=[{title:"Pumkin (fall bingo)",url:"/_blob/24bfd223b28468e9a9128dc2be3a5b53",grid:{x:10,y:21.9,w:80.5,h:60.7},free:"blank"},{title:"Cozy Autumn Bingo",url:"/_blob/314228f9d4979b60fcd594c5b988574d"}];
+const CANVA=[{title:"Stocking Stuffer Bingo",url:"/_blob/221869fcf4b5f32f8997d530b12412be",grid:{x:7.1,y:20.8,w:87.5,h:62.2},free:"blank"},{title:"Pumkin (fall bingo)",url:"/_blob/24bfd223b28468e9a9128dc2be3a5b53",grid:{x:10,y:21.9,w:80.5,h:60.7},free:"blank"},{title:"Cozy Autumn Bingo",url:"/_blob/314228f9d4979b60fcd594c5b988574d"}];
 let cvPick=null;
 if(CANVA.length){$("cvBox").hidden=false;$("cv").innerHTML=CANVA.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="false" aria-label="${esc(c.title)}" title="${esc(c.title)}" style="background-image:url('${c.url}')"></button>`).join("")}
 $("cv").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cvPick=CANVA[+b.dataset.i];$("cv").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("cvUse").hidden=false;$("cvName").textContent=cvPick.title+":"});
