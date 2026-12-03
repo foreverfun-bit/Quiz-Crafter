@@ -524,10 +524,12 @@ $("dl").addEventListener("click",async()=>{
   try{await Promise.all([document.fonts.load(`${fw(S.hf)} 40px '${S.hf}'`),document.fonts.load(`${fw(S.bf)} 40px '${S.bf}'`)])}catch(e){}
   await Promise.all(Object.values(PICS).map(im=>im.decode?im.decode().catch(()=>{}):0));
   const per=+S.per,doc=new window.jspdf.jsPDF({unit:"mm",format:S.paper,orientation:per===6?"landscape":"portrait"}),W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight();
-  const cols=per===6?3:per===4?2:1,rows=per===1?1:2,m=per===6?8:10,gap=per===6?5:6,sw=(W-2*m-(cols-1)*gap)/cols,sh=(H-2*m-(rows-1)*gap)/rows,rt=ratio(),cw=Math.min(sw,sh/rt),ch=cw*rt,px=per===1?2000:per===6?1300:1500;
+  const cols=per===6?3:per===4?2:1,rows=per===1?1:2,m=4,gx=3,gy=per===6?0:4,rt=ratio();
+  const cw=Math.min((W-2*m-(cols-1)*gx)/cols,(H-2*m-(rows-1)*gy)/rows/rt),ch=cw*rt,px=per===1?2000:per===6?1300:1500;
+  const xg=(W-cols*cw)/(cols+1),yg=per===6?0:(H-rows*ch)/(rows+1),y0=per===6?(H-rows*ch)/2:yg;
   for(let i=0;i<S.cards.length;i++){
     if(i&&i%per===0)doc.addPage();const k=i%per,cx=k%cols,cy=Math.floor(k/cols);
-    const x=m+cx*(sw+gap)+(sw-cw)/2,y=m+cy*(sh+gap)+(sh-ch)/2;
+    const x=xg+cx*(cw+xg),y=y0+cy*(ch+yg);
     doc.addImage(cardCanvas(S.cards[i],i,px).toDataURL("image/jpeg",.92),"JPEG",x,y,cw,ch,undefined,"FAST");
     if(i%4===3){msg(`Building PDF… ${i+1} of ${S.cards.length}`);await new Promise(r=>setTimeout(r,0))}
   }
