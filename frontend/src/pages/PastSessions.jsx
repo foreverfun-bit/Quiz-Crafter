@@ -22,6 +22,7 @@ import {
   ArrowUpDown,
   Circle,
   Upload,
+  Tag,
 } from "lucide-react";
 import { toast } from "sonner";
 import NewEventModal from "../components/NewEventModal";
@@ -206,6 +207,7 @@ const PastSessions = () => {
   const [activeTab, setActiveTab] = useState("all");
   const [sortMode, setSortMode] = useState("host_desc");
   const [dateFilter, setDateFilter] = useState("all");
+  const [importSourceFilter, setImportSourceFilter] = useState("all");
   const [venues, setVenues] = useState([]);
   const [templates, setTemplates] = useState(() => readLocalTemplates());
   const [savingVenueId, setSavingVenueId] = useState(null);
@@ -471,6 +473,10 @@ const PastSessions = () => {
       if (dateFilter === "this_year" && (!hostDate || hostDate < yearStart)) return false;
       if (dateFilter === "last_year" && (!hostDate || hostDate < lastYearStart || hostDate >= lastYearEnd)) return false;
 
+      if (importSourceFilter === "trivnow" && session.import_source !== "trivnow") return false;
+      if (importSourceFilter === "manual" && session.import_source !== "manual") return false;
+      if (importSourceFilter === "none" && session.import_source) return false;
+
       if (!searchQuery.trim()) return true;
 
       const query = searchQuery.toLowerCase();
@@ -492,7 +498,7 @@ const PastSessions = () => {
       if (sortMode === "name_desc") return getSessionTitle(b).localeCompare(getSessionTitle(a));
       return bHost - aHost || bCreated - aCreated;
     });
-  }, [allSessions, activeTab, searchQuery, sortMode, dateFilter]);
+  }, [allSessions, activeTab, searchQuery, sortMode, dateFilter, importSourceFilter]);
 
   if (loading) {
     return (
@@ -620,6 +626,20 @@ const PastSessions = () => {
                 <option value="last_year">Date: Last year</option>
                 <option value="with_date">Date: Has host date</option>
                 <option value="missing_date">Date: Missing host date</option>
+              </select>
+            </label>
+            <label className="relative">
+              <Tag className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-zinc-500" />
+              <select
+                value={importSourceFilter}
+                onChange={(event) => setImportSourceFilter(event.target.value)}
+                className="h-9 appearance-none rounded-full bg-zinc-900/70 border border-white/10 pl-9 pr-8 text-xs font-semibold text-zinc-300 outline-none focus:border-[#71E0DC]/60"
+                aria-label="Filter by import source"
+              >
+                <option value="all">Source: All</option>
+                <option value="trivnow">Source: TrivNow Import</option>
+                <option value="manual">Source: Manual Import</option>
+                <option value="none">Source: Neither (built/hosted here)</option>
               </select>
             </label>
           </div>
