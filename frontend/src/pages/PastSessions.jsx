@@ -822,17 +822,17 @@ const PastSessions = () => {
                         </Badge>
                       </button>
 
-                      <select
-                        value={session.import_source || ""}
+                      {session.import_source && <select
+                        value={session.import_source}
                         onChange={(e) => handleImportSourceChange(session.id, e.target.value, e)}
                         onClick={(e) => e.stopPropagation()}
                         title="Import source tag"
-                        className={`h-6 rounded-full border px-2 text-xs font-semibold outline-none cursor-pointer ${session.import_source ? "border-amber-400/30 bg-amber-400/15 text-amber-300" : "border-white/10 bg-zinc-800 text-zinc-500"}`}
+                        className="h-6 rounded-full border border-amber-400/30 bg-amber-400/15 px-2 text-xs font-semibold text-amber-300 outline-none cursor-pointer"
                         data-testid={`import-source-select-${index}`}
                       >
                         <option value="">No import tag</option>
                         {Object.entries(IMPORT_SOURCE_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-                      </select>
+                      </select>}
 
                       {session.import_source && <button type="button" onClick={(e) => handleToggleVerified(session, e)} title={session.questions_verified ? "Questions verified -- click to unmark" : "Click to mark all questions as verified"} data-testid={`verified-toggle-${index}`}>
                         <Badge
