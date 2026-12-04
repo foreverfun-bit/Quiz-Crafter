@@ -13,6 +13,7 @@ import {
   Library as LibraryIcon,
   List,
   Loader2,
+  MapPin,
   MessageSquare,
   Pencil,
   Plus,
@@ -136,6 +137,10 @@ export default function Library() {
   const [usedIds, setUsedIds] = useState(readUsedIds);
   const [unusedIds, setUnusedIds] = useState(readUnusedIds);
   const [usedFingerprints, setUsedFingerprints] = useState(new Set());
+  // Maps a question's fingerprint to every distinct venue name it's been
+  // played at (across all of this host's sessions), so the library can show
+  // "where has this one actually been used" instead of just a yes/no flag.
+  const [venuesByFingerprint, setVenuesByFingerprint] = useState(new Map());
   const [questionMemory, setQuestionMemory] = useState(readQuestionMemory);
 
   useEffect(() => {
@@ -169,14 +174,22 @@ export default function Library() {
       if (sessionsResult.error) throw sessionsResult.error;
 
       const sessionFingerprints = new Set();
+      const venueMap = new Map();
       (sessionsResult.data || []).forEach((session) => {
+        const venueName = String(session?.venue || session?.venue_name || "").trim();
         collectSessionQuestions(session).forEach((question) => {
           const text = question?.question_text || question?.question;
-          if (text) sessionFingerprints.add(fingerprint(text));
+          if (!text) return;
+          const key = fingerprint(text);
+          sessionFingerprints.add(key);
+          if (!venueName) return;
+          if (!venueMap.has(key)) venueMap.set(key, new Set());
+          venueMap.get(key).add(venueName);
         });
       });
 
       setUsedFingerprints(sessionFingerprints);
+      setVenuesByFingerprint(venueMap);
       setQuestions(questionsResult.data || []);
     } catch (error) {
       console.error("Library load error:", error);
@@ -479,7 +492,7 @@ export default function Library() {
                   onCancel={cancelEditing}
                 />
               ) : (
-                <QuestionCard key={question.id} question={question} used={isUsed(question)} memory={getQuestionMemory(question, questionMemory)} onEdit={() => startEditing(question)} onToggleUsed={() => toggleUsed(question)} onAddToBuild={() => navigate(`/build?addQuestionId=${question.id}`)} onDelete={() => handleDeleteQuestion(question)} />
+                <QuestionCard key={question.id} question={question} used={isUsed(question)} venues={[...(venuesByFingerprint.get(fingerprint(question.question_text)) || [])]} memory={getQuestionMemory(question, questionMemory)} onEdit={() => startEditing(question)} onToggleUsed={() => toggleUsed(question)} onAddToBuild={() => navigate(`/build?addQuestionId=${question.id}`)} onDelete={() => handleDeleteQuestion(question)} />
               );
             })}
           </div>
@@ -489,11 +502,12 @@ export default function Library() {
   );
 }
 
-const QuestionCard = ({ question, used, memory, onEdit, onToggleUsed, onAddToBuild, onDelete }) => {
+const QuestionCard = ({ question, used, venues = [], memory, onEdit, onToggleUsed, onAddToBuild, onDelete }) => {
   const type = question.question_type || "written";
   const config = typeConfig[type] || typeConfig.written;
   const Icon = config.icon;
   const options = parseOptions(question.incorrect_answers);
+  const venueLabel = venues.length > 2 ? `${venues.slice(0, 2).join(", ")} +${venues.length - 2} more` : venues.join(", ");
 
   return (
     <Card className={`bg-zinc-900/70 border-white/10 ${used ? "opacity-75" : ""}`}>
@@ -505,6 +519,7 @@ const QuestionCard = ({ question, used, memory, onEdit, onToggleUsed, onAddToBui
               {formatType(type)}
             </Badge>
             {used && <Badge className="bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Used</Badge>}
+            {venues.length > 0 && <Badge title={venues.join(", ")} className="bg-sky-500/10 text-sky-300 border border-sky-500/20"><MapPin size={12} className="mr-1" />{venueLabel}</Badge>}
             {memory?.status && memory.status !== "available" && <Badge className={memory.status === "retired" || memory.status === "too_common" ? "bg-red-500/10 text-red-300 border border-red-500/20" : memory.status === "needs_rewrite" ? "bg-amber-500/10 text-amber-300 border border-amber-500/20" : "bg-[#AEB2EF]/10 text-[#AEB2EF] border border-[#AEB2EF]/20"}>{memoryStatuses[memory.status]?.label || memory.status}</Badge>}
             {question.image_url && <Badge className="bg-amber-500/10 text-amber-300 border border-amber-500/20">Image</Badge>}
             {isBonusCategory(question) && <Badge className="bg-amber-500/10 text-amber-300 border border-amber-500/20"><Star size={12} className="mr-1" />Bonus</Badge>}
