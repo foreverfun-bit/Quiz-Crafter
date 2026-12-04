@@ -799,6 +799,15 @@ const PastSessions = () => {
                       >
                         <Star size={16} className={currentProjectId && String(currentProjectId) === String(session.id) ? "fill-amber-300" : ""} />
                       </button>
+                      {isImportedSession(session) && <button
+                        type="button"
+                        onClick={(e) => handleToggleVerified(session, e)}
+                        title={session.questions_verified ? "Questions verified -- click to unmark" : "Click to mark all questions as verified"}
+                        className={`flex-shrink-0 rounded-md p-1 ${session.questions_verified ? "text-emerald-300" : "text-zinc-600 hover:text-emerald-300"}`}
+                        data-testid={`verified-toggle-${index}`}
+                      >
+                        <CheckCircle2 size={16} className={session.questions_verified ? "fill-emerald-300/20" : ""} />
+                      </button>}
                     </div>
 
                     <p className="mb-3 text-xs text-zinc-500">{formatHostDate(session)}</p>
@@ -833,19 +842,6 @@ const PastSessions = () => {
                         <option value="">No import tag</option>
                         {Object.entries(IMPORT_SOURCE_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                       </select>}
-
-                      {session.import_source && <button type="button" onClick={(e) => handleToggleVerified(session, e)} title={session.questions_verified ? "Questions verified -- click to unmark" : "Click to mark all questions as verified"} data-testid={`verified-toggle-${index}`}>
-                        <Badge
-                          className={
-                            session.questions_verified
-                              ? "bg-emerald-400/15 text-emerald-300 border-emerald-400/30 hover:bg-emerald-400/25 cursor-pointer"
-                              : "bg-zinc-800 text-zinc-500 border-white/10 hover:bg-zinc-700 cursor-pointer"
-                          }
-                        >
-                          <CheckCircle2 size={12} className="mr-1" />
-                          {session.questions_verified ? "Verified" : "Mark verified"}
-                        </Badge>
-                      </button>}
 
                       <Badge className="bg-zinc-800 text-zinc-300">
                         <FileText size={12} className="mr-1" />
