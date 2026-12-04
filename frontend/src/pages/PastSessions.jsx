@@ -60,7 +60,7 @@ const isImportedSession = (session) => session?.source_type === "imported";
 // backfill and a manually-pasted-in session are still "built" (real
 // question content, not a CSV import), so this distinguishes how that
 // content actually got here instead of overloading source_type itself.
-const IMPORT_SOURCE_LABELS = { trivnow: "TrivNow Import", manual: "Manual Import" };
+const IMPORT_SOURCE_LABELS = { trivnow: "TrivNow Import", manual: "Manual Import", canva: "Canva Import", crowdpurr: "Crowdpurr Import" };
 const getImportSourceLabel = (session) => IMPORT_SOURCE_LABELS[session?.import_source] || null;
 
 const getHostDate = (session) => {
@@ -473,9 +473,8 @@ const PastSessions = () => {
       if (dateFilter === "this_year" && (!hostDate || hostDate < yearStart)) return false;
       if (dateFilter === "last_year" && (!hostDate || hostDate < lastYearStart || hostDate >= lastYearEnd)) return false;
 
-      if (importSourceFilter === "trivnow" && session.import_source !== "trivnow") return false;
-      if (importSourceFilter === "manual" && session.import_source !== "manual") return false;
       if (importSourceFilter === "none" && session.import_source) return false;
+      if (importSourceFilter !== "all" && importSourceFilter !== "none" && session.import_source !== importSourceFilter) return false;
 
       if (!searchQuery.trim()) return true;
 
@@ -643,6 +642,8 @@ const PastSessions = () => {
                 <option value="all">Source: All</option>
                 <option value="trivnow">Source: TrivNow Import</option>
                 <option value="manual">Source: Manual Import</option>
+                <option value="canva">Source: Canva Import</option>
+                <option value="crowdpurr">Source: Crowdpurr Import</option>
                 <option value="none">Source: Neither (built/hosted here)</option>
               </select>
             </label>
