@@ -23,6 +23,7 @@ import {
   Circle,
   Upload,
   Tag,
+  CheckCircle2,
 } from "lucide-react";
 import { toast } from "sonner";
 import NewEventModal from "../components/NewEventModal";
@@ -61,7 +62,6 @@ const isImportedSession = (session) => session?.source_type === "imported";
 // question content, not a CSV import), so this distinguishes how that
 // content actually got here instead of overloading source_type itself.
 const IMPORT_SOURCE_LABELS = { trivnow: "TrivNow Import", manual: "Manual Import", canva: "Canva Import", crowdpurr: "Crowdpurr Import" };
-const getImportSourceLabel = (session) => IMPORT_SOURCE_LABELS[session?.import_source] || null;
 
 const getHostDate = (session) => {
   const explicitDate = session.hosted_at || session.session_date || session.event_date || session.host_date || session.date;
@@ -291,6 +291,32 @@ const PastSessions = () => {
       return;
     }
     setAllSessions((prev) => prev.map((session) => session.id === sessionId ? { ...session, name: finalName, session_name: finalName } : session));
+  };
+
+  const handleImportSourceChange = async (sessionId, nextValue, event) => {
+    event.stopPropagation();
+    const importSource = nextValue || null;
+    const { error } = await supabase.from("sessions").update({ import_source: importSource }).eq("id", sessionId);
+    if (error) {
+      console.error("Import source update error:", error);
+      toast.error("Failed to update import source");
+      return;
+    }
+    setAllSessions((prev) => prev.map((session) => session.id === sessionId ? { ...session, import_source: importSource } : session));
+  };
+
+  const handleToggleVerified = async (session, event) => {
+    event.stopPropagation();
+    const nextValue = !session.questions_verified;
+    setAllSessions((prev) => prev.map((item) => item.id === session.id ? { ...item, questions_verified: nextValue } : item));
+    const { error } = await supabase.from("sessions").update({ questions_verified: nextValue }).eq("id", session.id);
+    if (error) {
+      console.error("Verified toggle error:", error);
+      toast.error("Failed to update verified status");
+      setAllSessions((prev) => prev.map((item) => item.id === session.id ? { ...item, questions_verified: !nextValue } : item));
+      return;
+    }
+    toast.success(nextValue ? "Marked as verified" : "Marked as unverified");
   };
 
   const fetchSessions = useCallback(async (authUserId = user?.id) => {
@@ -796,7 +822,30 @@ const PastSessions = () => {
                         </Badge>
                       </button>
 
-                      {getImportSourceLabel(session) && <Badge className="bg-amber-400/15 text-amber-300 border-amber-400/30">{getImportSourceLabel(session)}</Badge>}
+                      <select
+                        value={session.import_source || ""}
+                        onChange={(e) => handleImportSourceChange(session.id, e.target.value, e)}
+                        onClick={(e) => e.stopPropagation()}
+                        title="Import source tag"
+                        className={`h-6 rounded-full border px-2 text-xs font-semibold outline-none cursor-pointer ${session.import_source ? "border-amber-400/30 bg-amber-400/15 text-amber-300" : "border-white/10 bg-zinc-800 text-zinc-500"}`}
+                        data-testid={`import-source-select-${index}`}
+                      >
+                        <option value="">No import tag</option>
+                        {Object.entries(IMPORT_SOURCE_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                      </select>
+
+                      <button type="button" onClick={(e) => handleToggleVerified(session, e)} title={session.questions_verified ? "Questions verified -- click to unmark" : "Click to mark all questions as verified"} data-testid={`verified-toggle-${index}`}>
+                        <Badge
+                          className={
+                            session.questions_verified
+                              ? "bg-emerald-400/15 text-emerald-300 border-emerald-400/30 hover:bg-emerald-400/25 cursor-pointer"
+                              : "bg-zinc-800 text-zinc-500 border-white/10 hover:bg-zinc-700 cursor-pointer"
+                          }
+                        >
+                          <CheckCircle2 size={12} className="mr-1" />
+                          {session.questions_verified ? "Verified" : "Mark verified"}
+                        </Badge>
+                      </button>
 
                       <Badge className="bg-zinc-800 text-zinc-300">
                         <FileText size={12} className="mr-1" />
