@@ -834,7 +834,7 @@ const PastSessions = () => {
                         {Object.entries(IMPORT_SOURCE_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                       </select>
 
-                      <button type="button" onClick={(e) => handleToggleVerified(session, e)} title={session.questions_verified ? "Questions verified -- click to unmark" : "Click to mark all questions as verified"} data-testid={`verified-toggle-${index}`}>
+                      {session.import_source && <button type="button" onClick={(e) => handleToggleVerified(session, e)} title={session.questions_verified ? "Questions verified -- click to unmark" : "Click to mark all questions as verified"} data-testid={`verified-toggle-${index}`}>
                         <Badge
                           className={
                             session.questions_verified
@@ -845,7 +845,7 @@ const PastSessions = () => {
                           <CheckCircle2 size={12} className="mr-1" />
                           {session.questions_verified ? "Verified" : "Mark verified"}
                         </Badge>
-                      </button>
+                      </button>}
 
                       <Badge className="bg-zinc-800 text-zinc-300">
                         <FileText size={12} className="mr-1" />
