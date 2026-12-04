@@ -211,6 +211,8 @@ const PastSessions = () => {
   const [venues, setVenues] = useState([]);
   const [templates, setTemplates] = useState(() => readLocalTemplates());
   const [savingVenueId, setSavingVenueId] = useState(null);
+  const [renamingId, setRenamingId] = useState(null);
+  const [renameDraft, setRenameDraft] = useState("");
   const [currentProjectId, setCurrentProjectId] = useState(null);
   const [selectedIds, setSelectedIds] = useState(() => new Set());
   const [newEventOpen, setNewEventOpen] = useState(false);
@@ -263,6 +265,32 @@ const PastSessions = () => {
     } finally {
       setSavingVenueId(null);
     }
+  };
+
+  const startRenaming = (session, event) => {
+    event.stopPropagation();
+    setRenamingId(session.id);
+    setRenameDraft(getSessionTitle(session));
+  };
+
+  const cancelRenaming = () => {
+    setRenamingId(null);
+    setRenameDraft("");
+  };
+
+  // Mirrors SessionDetail.jsx's own rename save -- name and session_name are
+  // kept in sync, since getSessionTitle falls back from one to the other.
+  const commitRenaming = async (sessionId) => {
+    const finalName = renameDraft.trim();
+    if (!finalName) return cancelRenaming();
+    setRenamingId(null);
+    const { error } = await supabase.from("sessions").update({ name: finalName, session_name: finalName }).eq("id", sessionId);
+    if (error) {
+      console.error("Session rename error:", error);
+      toast.error("Failed to rename session");
+      return;
+    }
+    setAllSessions((prev) => prev.map((session) => session.id === sessionId ? { ...session, name: finalName, session_name: finalName } : session));
   };
 
   const fetchSessions = useCallback(async (authUserId = user?.id) => {
@@ -711,9 +739,30 @@ const PastSessions = () => {
                           className="mt-1 h-4 w-4 flex-shrink-0 accent-[#71E0DC]"
                           data-testid={`select-session-${index}`}
                         />
-                        <h3 className="text-white font-semibold line-clamp-2">
-                          {getSessionTitle(session)}
-                        </h3>
+                        {renamingId === session.id ? (
+                          <input
+                            autoFocus
+                            value={renameDraft}
+                            onChange={(e) => setRenameDraft(e.target.value)}
+                            onClick={(e) => e.stopPropagation()}
+                            onBlur={() => commitRenaming(session.id)}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter") { e.preventDefault(); commitRenaming(session.id); }
+                              if (e.key === "Escape") { e.preventDefault(); cancelRenaming(); }
+                            }}
+                            className="min-w-0 flex-1 rounded-md border border-[#71E0DC]/60 bg-zinc-950/70 px-1.5 py-0.5 text-sm font-semibold text-white outline-none"
+                            data-testid={`session-name-input-${index}`}
+                          />
+                        ) : (
+                          <h3
+                            onClick={(e) => startRenaming(session, e)}
+                            title="Click to rename"
+                            className="text-white font-semibold line-clamp-2 cursor-text hover:underline decoration-dotted decoration-zinc-500 underline-offset-2"
+                            data-testid={`session-name-${index}`}
+                          >
+                            {getSessionTitle(session)}
+                          </h3>
+                        )}
                       </div>
                       <button
                         type="button"
